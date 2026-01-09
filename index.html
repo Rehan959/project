@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projectile Motion Simulation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Projectile Motion Simulation</h1>
+            <p class="subtitle">Explore the physics of projectile motion in real-time</p>
+        </header>
+
+        <div class="simulation-container">
+            <div class="canvas-wrapper">
+                <canvas id="simulationCanvas" width="800" height="500"></canvas>
+                <div class="trajectory-info">
+                    <div class="info-box">
+                        <h3>Current Position</h3>
+                        <p>X: <span id="currentX">0</span>m</p>
+                        <p>Y: <span id="currentY">0</span>m</p>
+                    </div>
+                    <div class="info-box">
+                        <h3>Velocity</h3>
+                        <p>X: <span id="currentVx">0</span>m/s</p>
+                        <p>Y: <span id="currentVy">0</span>m/s</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label for="angleSlider">Launch Angle: <span id="angleValue">45</span>°</label>
+                    <input type="range" id="angleSlider" min="0" max="90" value="45">
+                </div>
+
+                <div class="control-group">
+                    <label for="velocitySlider">Initial Velocity: <span id="velocityValue">50</span>m/s</label>
+                    <input type="range" id="velocitySlider" min="10" max="100" value="50">
+                </div>
+
+                <div class="control-group">
+                    <label for="gravitySlider">Gravity: <span id="gravityValue">9.8</span>m/s²</label>
+                    <input type="range" id="gravitySlider" min="1" max="20" step="0.1" value="9.8">
+                </div>
+
+                <div class="control-group">
+                    <label for="projectileSelect">Projectile Type:</label>
+                    <select id="projectileSelect">
+                        <option value="baseball.png">Baseball</option>
+                        <option value="football.png">Football</option>
+                        <option value="tankshell.png">Tank Shell</option>
+                        <option value="pumpkin.png">Pumpkin</option>
+                    </select>
+                </div>
+
+                <div class="button-group">
+                    <button id="launchBtn">Launch Projectile</button>
+                    <button id="resetBtn">Reset Simulation</button>
+                    <button id="pauseBtn">Pause</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="results">
+            <div class="result-card">
+                <h3>Range: <span id="rangeValue">0</span>m</h3>
+                <p>Horizontal distance traveled</p>
+            </div>
+            <div class="result-card">
+                <h3>Max Height: <span id="heightValue">0</span>m</h3>
+                <p>Maximum vertical height reached</p>
+            </div>
+            <div class="result-card">
+                <h3>Flight Time: <span id="timeValue">0</span>s</h3>
+                <p>Total time in flight</p>
+            </div>
+            <div class="result-card">
+                <h3>Max Range: <span id="maxRangeValue">0</span>m</h3>
+                <p>Theoretical maximum range</p>
+            </div>
+        </div>
+
+        <div class="educational-content">
+            <h2>Projectile Motion Physics</h2>
+            <div class="physics-explanation">
+                <h3>Key Concepts</h3>
+                <ul>
+                    <li><strong>Projectile Motion:</strong> Motion of an object thrown or projected into the air, subject to only the acceleration of gravity.</li>
+                    <li><strong>Parabolic Trajectory:</strong> The path followed by a projectile is a parabola under constant gravitational acceleration.</li>
+                    <li><strong>Independence of Motions:</strong> Horizontal and vertical motions are independent of each other.</li>
+                    <li><strong>Optimal Angle:</strong> Maximum range is achieved at 45° launch angle (in absence of air resistance).</li>
+                </ul>
+
+                <h3>Key Equations</h3>
+                <div class="equation">
+                    <p><strong>Range:</strong> R = (v₀² × sin(2θ)) / g</p>
+                    <p><strong>Max Height:</strong> H = (v₀² × sin²(θ)) / (2g)</p>
+                    <p><strong>Flight Time:</strong> T = (2 × v₀ × sin(θ)) / g</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
